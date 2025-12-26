@@ -24,7 +24,7 @@ int RRDatabase::update(time_t time, double counter) {
     char values[256];
     snprintf(values, 255, "%ld:%.1f:%.0f", (long)time, counter/*kWh*/, counter * 3600000. /*Ws*/);
 
-    char *updateparams[] = { "rrdupdate", _filename, values, NULL };
+    const char *updateparams[] = { "rrdupdate", _filename, values, NULL };
 
     rrd_clear_error();
     int res = rrd_update(3, updateparams);

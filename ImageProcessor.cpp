@@ -26,7 +26,7 @@ public:
 };
 
 ImageProcessor::ImageProcessor(const Config & config) :
-        _config(config), _debugWindow(false), _debugSkew(false), _debugDigits(false), _debugEdges(false) {
+        _config(config), _debugWindow(false), _debugSkew(false), _debugEdges(false), _debugDigits(false) {
 }
 
 /**

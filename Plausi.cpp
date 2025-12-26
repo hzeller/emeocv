@@ -15,7 +15,7 @@
 #include "Plausi.h"
 
 Plausi::Plausi(double maxPower, int window) :
-        _maxPower(maxPower), _window(window), _value(-1.), _time(0) {
+        _maxPower(maxPower), _window(window), _time(0), _value(-1.) {
 }
 
 bool Plausi::check(const std::string& value, time_t time) {
@@ -115,5 +115,3 @@ std::string Plausi::queueAsString() {
     str += "]";
     return str;
 }
-
-

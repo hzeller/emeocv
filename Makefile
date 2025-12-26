@@ -18,8 +18,8 @@ OBJS = $(addprefix $(OUTDIR)/,\
   main.o \
   )
 
-CC = g++
-CFLAGS = -Wno-write-strings -I . `pkg-config $(OPENCV) --cflags`
+CXX = g++
+CFLAGS = -Wall -Wextra -Wno-sign-compare -I . `pkg-config $(OPENCV) --cflags`
 
 # DEBUG
 ifneq ($(RELEASE),true)
@@ -43,13 +43,13 @@ $(OUTDIR):
 	mkdir $(OUTDIR)
 
 $(OBJS): $(OUTDIR)/%.o: %.cpp
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CXX) $(CFLAGS) -c $< -o $@
 
 $(BIN) : $(OUTDIR) $(OBJS)
-	$(CC) $(CFLAGS) $(LDFALGS) $(OBJS) $(LDLIBS) -o $(BIN)
+	$(CXX) $(CFLAGS) $(LDFALGS) $(OBJS) $(LDLIBS) -o $(BIN)
 
 .cpp.o:
-	$(CC) $(CFLAGS) -c $*.cpp
+	$(CXX) $(CFLAGS) -c $*.cpp
 
 clean:
 	rm -rf $(OUTDIR)/*.o
